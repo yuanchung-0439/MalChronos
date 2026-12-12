@@ -100,14 +100,15 @@ d = pd.read_csv(v / "splits.csv")
 fixed = monthly.fixed_families.iloc[0]
 diff = monthly.macro_f1.iloc[-1] - monthly.macro_f1.iloc[0]
 html = f"""<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>惡意程式家族分類｜研究結果</title>
+<title>MalChronos｜惡意程式家族分類｜研究結果</title>
 <style>
 body{{margin:auto;max-width:890px;padding:5vw;color:#183347;font:16px/1.7 system-ui;background:#fafbf9}}
 h1,h2{{line-height:1.35}}h2{{border-top:2px solid #15796f;padding-top:20px;margin-top:42px}}
 small,strong{{color:#137469;font-weight:bold}}table{{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:clamp(11px,1.7vw,15px)}}th,td{{padding:9px 4px;text-align:right;border-bottom:1px solid #cedbdf}}th{{background:#e3efed}}th:first-child,td:first-child{{text-align:left}}
 .bar{{display:grid;grid-template-columns:80px auto 65px;gap:10px;align-items:center;margin:10px 0}}.bar div{{background:#e1eae9}}i{{display:block;height:16px;background:#14786f}}section{{display:flex;flex-wrap:wrap;gap:14px}}figure{{margin:0;flex:1;min-width:195px}}img{{width:100%}}figcaption{{font-size:14px}}p{{max-width:48em}}tr,figure{{break-inside:avoid}}
-</style><small>FamilyDrift　／　實驗紀錄　·　SEED 42</small>
-<h1>結合深度學習於惡意程式家族分類之研究</h1>
+</style><small>MalChronos　／　實驗紀錄　·　SEED 42</small>
+<h1>基於深度學習之惡意程式家族分類與跨時間泛化能力研究</h1>
+<p lang="en">Deep Learning for Malware Family Classification and Temporal Generalization</p>
 <h2>01　同一批已知家族的辨識表現如何變化？</h2>
 <p>固定 {fixed} 個每月都有至少 10 筆樣本的訓練期已知家族。首月至末月 macro-F1 變化為 {diff:+.4f}。逐月分數僅涵蓋這些家族，不能代表全部家族。</p>
 <strong>固定群組 macro-F1　／　0 至 1</strong>{bars}{counts}

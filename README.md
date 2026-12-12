@@ -1,8 +1,12 @@
-# FamilyDrift
+# MalChronos
+
+**基於深度學習之惡意程式家族分類與跨時間泛化能力研究**
+
+*Deep Learning for Malware Family Classification and Temporal Generalization*
 
 **惡意程式家族分類模型，到了下個月還認得同一批家族嗎？**
 
-FamilyDrift 是以 PyTorch 實作的研究作品，延伸自《結合深度學習於惡意程式家族分類之研究》。它用兩種資料切分檢查模型表現，再固定模型和家族名單，逐月追蹤分類結果。
+MalChronos 是以 PyTorch 實作的研究作品。它用兩種資料切分檢查模型表現，再固定模型和家族名單，逐月追蹤分類結果。
 
 ![BODMAS 已知家族隨機與時間切分的 macro-F1，以及 25 個固定家族的逐月分數](docs/overview.svg)
 
@@ -40,8 +44,8 @@ Malimg 的 9,339 張影像縮放至 64×64 並去重後剩 7,980 張。Autorun.K
 只需 Python 3.11 即可從摘要重建上方圖表，無需訓練或取得資料集。
 
 ```sh
-git clone https://github.com/yuanchung-0439/FamilyDrift.git
-cd FamilyDrift
+git clone https://github.com/yuanchung-0439/MalChronos.git
+cd MalChronos
 python3 overview.py
 ```
 

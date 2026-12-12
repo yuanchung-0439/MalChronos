@@ -33,7 +33,7 @@ def draw(data):
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 {height}" font-family="sans-serif" fill="#eef6fc">',
         "<title>BODMAS · Macro-F1 by split and month</title>",
         f'<rect width="940" height="{height}" rx="16" fill="#102439"/>',
-        '<text x="34" y="42" font-size="15" letter-spacing="2" fill="#71dfc6">FAMILYDRIFT   /   BODMAS</text>',
+        '<text x="34" y="42" font-size="15" letter-spacing="2" fill="#71dfc6">MALCHRONOS   /   BODMAS</text>',
         '<text x="34" y="85" font-size="21">Known families by split</text>',
         f'<text x="490" y="85" font-size="21">Fixed cohort · {int(months[0]["fixed_families"])} families</text>',
         f'<path d="M460 66V{height-35}" stroke="#3b5269"/>',
