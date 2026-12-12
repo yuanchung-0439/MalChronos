@@ -1,5 +1,7 @@
 # MalChronos
 
+[![Tests](https://github.com/yuanchung-0439/MalChronos/actions/workflows/tests.yml/badge.svg)](https://github.com/yuanchung-0439/MalChronos/actions/workflows/tests.yml) · Python 3.11 · PyTorch · 研究原型
+
 **基於深度學習之惡意程式家族分類與跨時間泛化能力研究**
 
 *Deep Learning for Malware Family Classification and Temporal Generalization*
@@ -8,11 +10,27 @@
 
 MalChronos 是以 PyTorch 實作的研究作品。它用兩種資料切分檢查模型表現，再固定模型和家族名單，逐月追蹤分類結果。
 
+**主要發現**　用相同測試樣本比較，三次實驗都是時間切分的分數較低。追蹤同一批家族時，三個月份內沒有持續下降的現象。
+
+[研究審查與限制](docs/review.md) · [三種子結果](docs/robustness.json) · [評估稽核程式](audit.py)
+
+## 比較同一批測試樣本，差距還在嗎？
+
+下表為 BODMAS 三個種子（42、43、44）的 macro-F1 平均值 ± 樣本標準差。每列的測試範圍不同，應在同一列內比較。
+
+| 評估範圍 | 隨機切分 | 時間切分 |
+| --- | ---: | ---: |
+| 各自已知家族 | 0.6053 ± 0.0078 | 0.4205 ± 0.0020 |
+| 132 個共同家族 | 0.7033 ± 0.0081 | 0.4924 ± 0.0033 |
+| 各種子內相同測試樣本 | 0.7068 ± 0.0241 | 0.5254 ± 0.0141 |
+
+時間組固定日期、改變模型初始化與批次順序。隨機組還會重新切分。三次使用同一批來源資料，這些標準差只能描述種子間波動。
+
+## 種子 42 的切分與逐月結果
+
 ![BODMAS 已知家族隨機與時間切分的 macro-F1，以及 25 個固定家族的逐月分數](docs/overview.svg)
 
 [實驗設計與重現](docs/methods.md) · [指標原始數值](docs/summary.json) · [訓練與評估](study.py) · [影像與 Grad-CAM](vision.py)
-
-## 從結果看時間的影響
 
 BODMAS 去重後共 57,288 筆具名樣本。兩組測試集各有 13,393 筆，分類器只學習各自訓練集出現的家族。
 
@@ -49,7 +67,7 @@ cd MalChronos
 python3 overview.py
 ```
 
-執行單元測試與合成資料示範，首次執行影像訓練會下載 ImageNet 權重。
+執行離線測試與合成資料示範，首次執行影像訓練會下載 ImageNet 權重。
 
 ```sh
 python3 -m venv .venv
@@ -57,6 +75,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m unittest -v
 export TORCH_HOME="$PWD"
+# 若已有 data/synthetic，略過產生資料這一步
 python fixture.py
 python study.py big data/synthetic runs/synthetic --size 64 --epochs 1 --batch 32
 ```

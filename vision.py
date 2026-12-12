@@ -1,5 +1,6 @@
 import hashlib
 import io
+import re
 import zipfile
 from pathlib import Path
 
@@ -20,12 +21,16 @@ def byte_image(path):
             fields = line.split()
             if not fields:
                 continue
-            if len(fields[0]) != 8 or not 1 <= len(fields[1:]) <= 16:
+            if (
+                not re.fullmatch(rb"[0-9A-Fa-f]{8}", fields[0])
+                or not 2 <= len(fields) <= 17
+                or not all(
+                    token == b"??" or re.fullmatch(rb"[0-9A-Fa-f]{2}", token)
+                    for token in fields[1:]
+                )
+            ):
                 raise ValueError(f"Invalid BIG row in {path}")
-            int(fields[0], 16)
             data = b"".join(fields[1:]).replace(b"??", b"00")
-            if len(data) != 2 * (len(fields) - 1):
-                raise ValueError("Invalid byte token")
             pixels.extend(bytes.fromhex(data.decode("ascii")))
     if not pixels:
         raise ValueError("Empty input")
@@ -37,7 +42,19 @@ def sources(args):
     root = args.data
     if args.task == "big":
         labels = pd.read_csv(root / "trainLabels.csv", dtype=str)
-        paths = {p.stem: p for p in root.rglob("*.bytes")}
+        if (
+            not {"Id", "Class"}.issubset(labels)
+            or labels[["Id", "Class"]].isna().any().any()
+            or not labels.Id.is_unique
+        ):
+            raise ValueError("Expected unique BIG identifiers and complete labels")
+        paths = {}
+        for path in root.rglob("*.bytes"):
+            if path.stem in paths:
+                raise ValueError("Ambiguous BIG filename")
+            paths[path.stem] = path
+        if not set(labels.Id) <= set(paths):
+            raise ValueError("Missing BIG files for labeled IDs")
         for row in labels.itertuples():
             yield row.Id, row.Class, byte_image(paths[row.Id])
     else:
@@ -127,12 +144,16 @@ def experiment(args, fit, predict, evaluate, dedup):
             )
         )
         images.append(a)
+    if not rows or any(not r[1] for r in rows):
+        raise ValueError("Expected labeled images in family folders")
     d = dedup(
         pd.DataFrame(rows, columns=["sample", "family", "width", "height", "digest"]),
         args.out,
     )
     rare = d.groupby("family").family.transform("size") < 7
     train_only, d = d[rare], d[~rare]
+    if d.family.nunique() < 2:
+        raise ValueError("Need at least two families with seven distinct images each")
     train, rest = train_test_split(
         d, test_size=0.3, stratify=d.family, random_state=args.seed
     )
@@ -140,6 +161,8 @@ def experiment(args, fit, predict, evaluate, dedup):
         rest, test_size=0.5, stratify=rest.family, random_state=args.seed
     )
     train = pd.concat([train, train_only])
+    if args.size == 32 and (args.batch == 1 or len(train) % args.batch == 1):
+        raise ValueError("32px ResNet training requires at least two samples per batch")
     counts = train.family.value_counts().sort_index()
     names = list(counts.index)
     minority = counts[counts <= counts.quantile(0.25)].index

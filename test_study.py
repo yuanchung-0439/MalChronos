@@ -1,7 +1,6 @@
 from pathlib import Path
 import tempfile
 import unittest
-import numpy as np
 import pandas as pd
 from study import dedup, evaluate
 from vision import byte_image
@@ -24,7 +23,7 @@ class Checks(unittest.TestCase):
             path = Path(tmp)
             d = pd.DataFrame(
                 dict(
-                    month=["a"] * 21 + ["b"] * 20,
+                    month=["2020-07"] * 21 + ["2020-08"] * 20,
                     family=list("x" * 10 + "y" * 10 + "z" + "x" * 10 + "y" * 9 + "z"),
                 )
             )

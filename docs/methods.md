@@ -16,7 +16,19 @@ shasum -a 256 -c SHA256SUMS
 python report.py runs
 ```
 
-report.html 含逐月指標、誤判分析與 Grad-CAM，僅在本機產生。需要更新儲存庫內的摘要和圖表時執行 `python overview.py runs`，並核對首頁數字。新實驗請使用尚未存在的輸出目錄。種子 42，CPU 四執行緒，跨平台可能有浮點差異。
+runs/report.html 含逐月指標、誤判分析與 Grad-CAM，僅在本機產生。需要更新儲存庫內的摘要和圖表時執行 `python overview.py runs`，並核對首頁數字。新實驗請使用尚未存在的輸出目錄。種子 42，CPU 四執行緒，跨平台可能有浮點差異。
+
+### 重跑三個種子與同樣本對照
+
+上述 runs/bodmas 使用種子 42。沿用該結果，另外訓練兩次。
+
+```sh
+python study.py bodmas data runs/bodmas-43 --seed 43
+python study.py bodmas data runs/bodmas-44 --seed 44
+python audit.py runs/bodmas runs/bodmas-43 runs/bodmas-44 > runs/robustness.json
+```
+
+對照 [已發布的彙總](robustness.json) 與 [評估規則](review.md)。環境版本和程式 SHA-256 會寫入各實驗的 environment.json。本次 BODMAS 使用 Python 3.11.9、arm64 CPU、15 輪、batch 256、學習率 0.001。日期先轉 UTC 再排序。程式不覆寫既有實驗目錄。若測試月缺漏或固定群組為空，不能解讀逐月趨勢。
 
 ## RQ1｜時間穩定性
 
@@ -45,4 +57,4 @@ python study.py big data/big runs/big --size 64 --epochs 3 --batch 64
 
 - splits.csv、removed.csv 對應保留與排除樣本。config.json、history.csv、best.pt 記錄參數、學習歷程及最佳權重與家族順序。scale.npz 是 MLP 的訓練集標準化參數。
 - predictions.csv 每列是一筆預測，confusion.csv 列為真實、欄為預測。error_row_N.png 對應預測表從 0 起算的第 N 筆，左為縮放影像，右為預測類別 Grad-CAM。CNN 使用最後池化層，ResNet 使用 layer3。
-- 去重只保證模型輸入不完全相同，近似樣本仍可能相關。可能的干擾包括原始尺寸、檔案大小、加殼、混淆與標籤雜訊。影像年代與特徵不同，兩資料集分開解讀。單次種子與三個測試月無法推論長期趨勢。
+- 去重只保證模型輸入不完全相同，近似樣本仍可能相關。可能的干擾包括原始尺寸、檔案大小、加殼、混淆與標籤雜訊。影像年代與特徵不同，兩資料集分開解讀。單一時間切點與三個測試月無法推論長期趨勢。

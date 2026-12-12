@@ -1,0 +1,86 @@
+{
+  "common_families": 132,
+  "runs": [
+    {
+      "seed": 42,
+      "time": {
+        "families": 162,
+        "macro_f1": 0.41821621297102346,
+        "majority_macro_f1": 0.0002467472337971627,
+        "paired_macro_f1": 0.519198260924128,
+        "paired_families": 104,
+        "common_macro_f1": 0.48990437424991007,
+        "common_samples": 13023
+      },
+      "monthly": {
+        "2020-07": 0.6995118261058155,
+        "2020-08": 0.7685247248834912,
+        "2020-09": 0.7405071450352648
+      },
+      "random": {
+        "families": 299,
+        "macro_f1": 0.613905642744454,
+        "majority_macro_f1": 0.0004979561501300631,
+        "paired_macro_f1": 0.7045569782956076,
+        "paired_families": 104,
+        "common_macro_f1": 0.6938700759541813,
+        "common_samples": 12579
+      },
+      "paired_samples": 2998
+    },
+    {
+      "seed": 43,
+      "time": {
+        "families": 162,
+        "macro_f1": 0.4216846980014106,
+        "majority_macro_f1": 0.0002467472337971627,
+        "paired_macro_f1": 0.5414603226719092,
+        "paired_families": 108,
+        "common_macro_f1": 0.49120047765601266,
+        "common_samples": 13023
+      },
+      "monthly": {
+        "2020-07": 0.6923905978979066,
+        "2020-08": 0.7645462238781724,
+        "2020-09": 0.7237130611750797
+      },
+      "random": {
+        "families": 292,
+        "macro_f1": 0.6032012825309998,
+        "majority_macro_f1": 0.0005079738081658575,
+        "paired_macro_f1": 0.7318592237199633,
+        "paired_families": 108,
+        "common_macro_f1": 0.707604707663061,
+        "common_samples": 12609
+      },
+      "paired_samples": 3091
+    },
+    {
+      "seed": 44,
+      "time": {
+        "families": 162,
+        "macro_f1": 0.42164028620814925,
+        "majority_macro_f1": 0.0002467472337971627,
+        "paired_macro_f1": 0.5154203952277074,
+        "paired_families": 116,
+        "common_macro_f1": 0.4960755366129223,
+        "common_samples": 13023
+      },
+      "monthly": {
+        "2020-07": 0.7141268660294555,
+        "2020-08": 0.7647418523772103,
+        "2020-09": 0.7296385217544656
+      },
+      "random": {
+        "families": 297,
+        "macro_f1": 0.5986838997555339,
+        "majority_macro_f1": 0.0005079007299379211,
+        "paired_macro_f1": 0.6838650363852521,
+        "paired_families": 116,
+        "common_macro_f1": 0.708296058165188,
+        "common_samples": 12586
+      },
+      "paired_samples": 3089
+    }
+  ]
+}
