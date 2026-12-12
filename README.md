@@ -14,6 +14,8 @@ MalChronos 是以 PyTorch 實作的研究作品。它用兩種資料切分檢查
 
 [研究審查與限制](docs/review.md) · [三種子結果](docs/robustness.json) · [評估稽核程式](audit.py)
 
+[貢獻與提交規範](CONTRIBUTING.md)
+
 ## 比較同一批測試樣本，差距還在嗎？
 
 下表為 BODMAS 三個種子（42、43、44）的 macro-F1 平均值 ± 樣本標準差。每列的測試範圍不同，應在同一列內比較。
