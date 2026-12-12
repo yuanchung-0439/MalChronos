@@ -1,0 +1,71 @@
+{
+  "bodmas/random": {
+    "total": 13393,
+    "known": 13328,
+    "unseen_share": 0.004853281564996648,
+    "accuracy": 0.8641206482593037,
+    "macro_f1": 0.613905642744454,
+    "all_accuracy": 0.8599268274471739
+  },
+  "bodmas/time": {
+    "total": 13393,
+    "known": 13092,
+    "unseen_share": 0.022474426939446013,
+    "accuracy": 0.7545065688970364,
+    "macro_f1": 0.41821621297102346,
+    "all_accuracy": 0.7375494661390278
+  },
+  "malimg/cnn_ce": {
+    "total": 1197,
+    "known": 1197,
+    "unseen_share": 0.0,
+    "accuracy": 0.7184628237259816,
+    "macro_f1": 0.4789224010581624,
+    "all_accuracy": 0.7184628237259816
+  },
+  "malimg/resnet_ce": {
+    "total": 1197,
+    "known": 1197,
+    "unseen_share": 0.0,
+    "accuracy": 0.9832915622389307,
+    "macro_f1": 0.9592981953533193,
+    "all_accuracy": 0.9832915622389307
+  },
+  "malimg/imagenet_ce": {
+    "total": 1197,
+    "known": 1197,
+    "unseen_share": 0.0,
+    "accuracy": 0.9866332497911445,
+    "macro_f1": 0.9708188149945687,
+    "all_accuracy": 0.9866332497911445
+  },
+  "months": [
+    {
+      "month": "2020-07",
+      "total": "4993",
+      "unseen": "79",
+      "unseen_share": "0.01582215101141593",
+      "fixed_families": "25",
+      "fixed_samples": "3503",
+      "macro_f1": "0.6995118261058155"
+    },
+    {
+      "month": "2020-08",
+      "total": "3823",
+      "unseen": "59",
+      "unseen_share": "0.015432906094690058",
+      "fixed_families": "25",
+      "fixed_samples": "3330",
+      "macro_f1": "0.7685247248834912"
+    },
+    {
+      "month": "2020-09",
+      "total": "4577",
+      "unseen": "163",
+      "unseen_share": "0.03561284684291022",
+      "fixed_families": "25",
+      "fixed_samples": "3833",
+      "macro_f1": "0.7405071450352648"
+    }
+  ]
+}

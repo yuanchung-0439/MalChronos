@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 299" font-family="sans-serif" fill="#eef6fc">
+<title>BODMAS · Macro-F1 by split and month</title>
+<rect width="940" height="299" rx="16" fill="#102439"/>
+<text x="34" y="42" font-size="15" letter-spacing="2" fill="#71dfc6">FAMILYDRIFT   /   BODMAS</text>
+<text x="34" y="85" font-size="21">Known families by split</text>
+<text x="490" y="85" font-size="21">Fixed cohort · 25 families</text>
+<path d="M460 66V264" stroke="#3b5269"/>
+<text x="34" y="133" font-size="16">Random</text>
+<rect x="126" y="119" width="225" height="15" rx="4" fill="#2c425a"/>
+<rect x="126" y="119" width="138.13" height="15" rx="4" fill="#8bbefa"/>
+<text x="364" y="133" font-size="17">0.6139</text>
+<text x="34" y="181" font-size="16">Time</text>
+<rect x="126" y="167" width="225" height="15" rx="4" fill="#2c425a"/>
+<rect x="126" y="167" width="94.10" height="15" rx="4" fill="#8bbefa"/>
+<text x="364" y="181" font-size="17">0.4182</text>
+<text x="490" y="133" font-size="16">2020-07</text>
+<rect x="582" y="119" width="225" height="15" rx="4" fill="#2c425a"/>
+<rect x="582" y="119" width="157.39" height="15" rx="4" fill="#71dfc6"/>
+<text x="820" y="133" font-size="17">0.6995</text>
+<text x="490" y="181" font-size="16">2020-08</text>
+<rect x="582" y="167" width="225" height="15" rx="4" fill="#2c425a"/>
+<rect x="582" y="167" width="172.92" height="15" rx="4" fill="#71dfc6"/>
+<text x="820" y="181" font-size="17">0.7685</text>
+<text x="490" y="229" font-size="16">2020-09</text>
+<rect x="582" y="215" width="225" height="15" rx="4" fill="#2c425a"/>
+<rect x="582" y="215" width="166.61" height="15" rx="4" fill="#71dfc6"/>
+<text x="820" y="229" font-size="17">0.7405</text>
+<text x="34" y="232" font-size="15" fill="#adc5d7">Macro-F1   /   0–1</text></svg>
